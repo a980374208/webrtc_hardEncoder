@@ -1,0 +1,60 @@
+diff --git a/boringssl/BUILD.gn b/boringssl/BUILD.gn
+index 31174ca1c75252b226af14548324d50744ac8c35..21959f600eb0210b667cf58dfb72c4f3a829c3b5 100644
+--- a/boringssl/BUILD.gn
++++ b/boringssl/BUILD.gn
+@@ -15,11 +15,33 @@ if (enable_rust) {
+   import("//build/rust/rust_bindgen_generator.gni")
+ }
+ 
++# Local Windows x64 static-library integration for BoringSSL's official
++# symbol-prefix mechanism. Generate all prefix headers before running GN.
++declare_args() {
++  boringssl_symbol_prefix = ""
++  boringssl_prefix_headers = ""
++}
++
++if (boringssl_symbol_prefix == "") {
++  assert(boringssl_prefix_headers == "",
++         "Set both boringssl_symbol_prefix and boringssl_prefix_headers.")
++} else {
++  assert(boringssl_prefix_headers != "",
++         "Set both boringssl_symbol_prefix and boringssl_prefix_headers.")
++  assert(is_win && current_cpu == "x64" && !is_component_build,
++         "This local prefix integration supports Windows x64 static builds.")
++}
++
+ # Config for us and everybody else depending on BoringSSL.
+ config("external_config") {
+   include_dirs = [ "src/include" ]
++  defines = []
+   if (is_component_build) {
+-    defines = [ "BORINGSSL_SHARED_LIBRARY" ]
++    defines += [ "BORINGSSL_SHARED_LIBRARY" ]
++  }
++  if (boringssl_symbol_prefix != "") {
++    include_dirs += [ boringssl_prefix_headers ]
++    defines += [ "BORINGSSL_PREFIX=$boringssl_symbol_prefix" ]
+   }
+ }
+ 
+@@ -117,10 +139,20 @@ if (is_msan) {
+   nasm_assemble("boringssl_asm") {
+     visibility = [ ":*" ]
+     sources = rebase_path(bcm_sources_nasm + crypto_sources_nasm, ".", "src")
++    if (boringssl_symbol_prefix != "") {
++      include_dirs = [ boringssl_prefix_headers ]
++      defines = [ "BORINGSSL_PREFIX=$boringssl_symbol_prefix" ]
++      inputs = [ "$boringssl_prefix_headers/boringssl_prefix_symbols_nasm.inc" ]
++    }
+   }
+   nasm_assemble("test_support_asm") {
+     visibility = [ ":*" ]
+     sources = rebase_path(test_support_sources_nasm, ".", "src")
++    if (boringssl_symbol_prefix != "") {
++      include_dirs = [ boringssl_prefix_headers ]
++      defines = [ "BORINGSSL_PREFIX=$boringssl_symbol_prefix" ]
++      inputs = [ "$boringssl_prefix_headers/boringssl_prefix_symbols_nasm.inc" ]
++    }
+   }
+ } else {
+   # All other targets use GAS-compatible assembler. BoringSSL's assembly files

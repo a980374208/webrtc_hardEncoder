@@ -1,0 +1,44 @@
+target_os = "win"
+target_cpu = "x64"
+
+is_debug = false
+is_clang = true
+is_component_build = false
+use_custom_libcxx = false
+enable_iterator_debugging = false
+symbol_level = 0
+
+rtc_include_tests = false
+rtc_build_examples = false
+rtc_build_tools = false
+rtc_enable_protobuf = false
+rtc_use_h264 = true
+ffmpeg_branding = "Chrome"
+rtc_libvpx_build_vp9 = true
+enable_libaom = true
+
+use_siso = false
+use_remoteexec = false
+
+boringssl_symbol_prefix = "@BSSL_PREFIX@"
+boringssl_prefix_headers = "//out/cohavora-boringssl-prefix/include"
+
+rtc_use_nvenc = true
+rtc_nvenc_include_dir = "@ENCODER_INCLUDE@/ffnvcodec"
+rtc_nvenc_build_tests = true
+
+rtc_use_qsv = true
+rtc_qsv_include_dir = "@SOURCE@/out/qsv-onevpl-src/api"
+rtc_qsv_vpl_library = "@SOURCE@/out/qsv-onevpl-mt-build/Release/vpl.lib"
+rtc_qsv_build_tests = true
+
+rtc_use_x265 = false
+rtc_x265_include_dir = "@SOURCE@/out/x265-mt-install/include"
+rtc_x265_library = "@SOURCE@/out/x265-mt-install/lib/x265-static.lib"
+rtc_x265_license_file = "@SOURCE@/out/x265-src/COPYING"
+rtc_x265_build_tests = false
+
+rtc_use_amf = true
+rtc_amf_include_dir = "@ENCODER_INCLUDE@"
+rtc_amf_build_tests = true
+rtc_amf_test_ffmpeg_include_dir = "@ENCODER_INCLUDE@"

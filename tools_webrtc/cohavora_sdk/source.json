@@ -1,0 +1,52 @@
+{
+  "repository": "https://github.com/a980374208/webrtc_hardEncoder.git",
+  "revision": "7f7e8b66d86db9c4cca0f3d2f2709597c2f3e34c",
+  "boringssl_prefix": "cohavora_bssl",
+  "dependencies": {
+    "build": "be1a8f6dcd7df7e46320192c5e2f364e50d79bbf",
+    "buildtools": "aec4f3c79e5af648386819cbe7f6e67206385ece",
+    "third_party": "a3b630c291f1cf3b711687b1c4be322d3015512e",
+    "third_party/boringssl/src": "b94d71f87ff943a617d77f3ff029f9a01a1ec6bc"
+  },
+  "platforms": {
+    "win-x64": {
+      "gn": "buildtools/win/gn.exe",
+      "archive": "webrtc.lib",
+      "patches": {
+        "build": "windows-build.patch",
+        "third_party": "windows-boringssl.patch"
+      },
+      "configurations": {
+        "Debug": {
+          "out": "EncoderDebug",
+          "args": "win-Debug.gn.in",
+          "prefix": "out/cohavora-boringssl-prefix-debug/include",
+          "onevpl": "out/EncoderDebugDeps/qsv-mtd-build/Debug/vpld.lib"
+        },
+        "Release": {
+          "out": "ReleasePrefixed",
+          "args": "win-Release.gn.in",
+          "prefix": "out/cohavora-boringssl-prefix/include",
+          "onevpl": "out/qsv-onevpl-mt-build/Release/vpl.lib"
+        }
+      }
+    },
+    "android-arm64": {
+      "gn": "buildtools/linux64/gn",
+      "archive": "libwebrtc.a",
+      "patches": {},
+      "configurations": {
+        "Debug": {
+          "out": "cohavora-arm64-Debug",
+          "args": "android.gn.in",
+          "prefix": "out/cohavora-prefix"
+        },
+        "Release": {
+          "out": "cohavora-arm64-Release",
+          "args": "android.gn.in",
+          "prefix": "out/cohavora-prefix"
+        }
+      }
+    }
+  }
+}

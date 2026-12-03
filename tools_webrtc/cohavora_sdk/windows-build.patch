@@ -1,0 +1,14 @@
+diff --git a/config/compiler/BUILD.gn b/config/compiler/BUILD.gn
+index c09c9677bd56d838098826bb3fba74bef403c911..2d7b38e656680c272e7ace9d21b93c30bd393981 100644
+--- a/config/compiler/BUILD.gn
++++ b/config/compiler/BUILD.gn
+@@ -2080,6 +2080,9 @@ config("default_warnings") {
+       # gethostbyname. Fires mostly in non-Chromium code. We probably
+       # want to remove this define eventually.
+       "_WINSOCK_DEPRECATED_NO_WARNINGS",
++
++      "_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS",
++      "_SILENCE_ALL_CXX20_DEPRECATION_WARNINGS",
+     ]
+     if (!is_clang) {
+       # TODO(thakis): Remove this once
