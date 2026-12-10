@@ -21,3 +21,12 @@ python3 "$webrtc_tool_checkout/tools_webrtc/cohavora_sdk/build_sdk.py" --platfor
 SDK 输出位于 `<sdk-root>/<platform>/<commit>-<fingerprint>`，脚本通过 `WEBRTC_SDK` 打印实际路径。`metadata/package.json` 记录源码、依赖补丁、GN 参数和静态库校验值。
 
 在 Cohavora 产品仓，将 `WEBRTC_ROOT` 指向该 SDK 目录。Windows 已配置配对的 E2EE overlay 时，继续使用与 overlay 配对的审查 profile。独立接入包含 Debug 和 Release 的 Windows SDK 时，可将 SDK 的 `metadata/package.json` 指定为 `COHAVORA_WEBRTC_PACKAGE_PROFILE`。
+
+HarmonyOS NEXT（`ohos-arm64` / `ohos-x86_64`）使用独立入口 `build_webrtc_ohos.py`，在 WSL 工作区构建 Debug/Release `libwebrtc.a`。需要 DevEco Studio 的 OHOS native NDK（用环境变量 `OHOS_SDK_NATIVE` 指向其 `native` 目录），并先准备 `webrtc-patches` 中的 musl 补丁（脚本会幂等应用）。
+
+```bash
+python3 build_webrtc_ohos.py --arch all --config all --jobs $(nproc)
+python3 build_webrtc_ohos.py --arch all --config all --jobs $(nproc) --execute
+```
+
+不带 `--execute` 仅打印计划。SDK 输出位于 `<sdk-base>/ohos-<arch>/7f7e8b66d8-ohos`（`--sdk-base` 或 `COHAVORA_WEBRTC_SDK_BASE`），`metadata/package.json` 记录源码提交、GN 参数与静态库校验值；`RTC_ENABLE_H265` 由消费端定义。设备运行时验证不属于本构建脚本。
